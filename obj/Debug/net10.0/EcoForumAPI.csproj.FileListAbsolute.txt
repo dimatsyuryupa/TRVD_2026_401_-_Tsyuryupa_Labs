@@ -1,0 +1,8 @@
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.csproj.AssemblyReference.cache
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.AssemblyInfoInputs.cache
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.AssemblyInfo.cs
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.csproj.CoreCompileInputs.cache
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Діма\EcoForumAPI\obj\Debug\net10.0\EcoForumAPI.MvcApplicationPartsAssemblyInfo.cache

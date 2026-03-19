@@ -1,0 +1,6 @@
+@EcoForumAPI_HostAddress = http://localhost:5251
+
+GET {{EcoForumAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

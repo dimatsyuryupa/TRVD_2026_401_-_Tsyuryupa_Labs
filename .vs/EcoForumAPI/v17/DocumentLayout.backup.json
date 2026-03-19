@@ -1,0 +1,135 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\controllers\\postscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:controllers\\postscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\controllers\\commentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:controllers\\commentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\services\\postservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:services\\postservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|c:\\users\\\u0434\u0456\u043C\u0430\\ecoforumapi\\readme_auth.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{272BAE62-2077-4E4D-5EC1-C72D3011EAFF}|EcoForumAPI.csproj|solutionrelative:readme_auth.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\DbSeeder.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "Data\\DbSeeder.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwCMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T14:26:06.36Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CommentsController.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\CommentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CommentsController.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\CommentsController.cs",
+              "RelativeToolTip": "Controllers\\CommentsController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAWwDEAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T13:13:41.175Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAmwIMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T09:54:10.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "README_AUTH.md",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\README_AUTH.md",
+              "RelativeDocumentMoniker": "README_AUTH.md",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\README_AUTH.md",
+              "RelativeToolTip": "README_AUTH.md",
+              "ViewState": "AgIAABgAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-19T09:24:33.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PostService.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Services\\PostService.cs",
+              "RelativeDocumentMoniker": "Services\\PostService.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Services\\PostService.cs",
+              "RelativeToolTip": "Services\\PostService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T09:11:15.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PostsController.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\PostsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PostsController.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Controllers\\PostsController.cs",
+              "RelativeToolTip": "Controllers\\PostsController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAWwCgAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T08:51:13.99Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\\u0414\u0456\u043C\u0430\\EcoForumAPI\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAABoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T08:43:42.775Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
