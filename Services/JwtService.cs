@@ -19,9 +19,11 @@ public class JwtService : IJwtService
 
     public JwtService(IConfiguration configuration)
     {
-        _secretKey = configuration["JwtSettings:SecretKey"] ?? "YourSecretKeyHere12345678901234567890";
-        _issuer = configuration["JwtSettings:Issuer"] ?? "EcoForumAPI";
-        _audience = configuration["JwtSettings:Audience"] ?? "EcoForumAPI";
+        _secretKey = "YourSecretKeyHere12345678901234567890"; // Явно вказуємо ключ
+        _issuer = "EcoForumAPI";
+        _audience = "EcoForumAPI";
+        
+        Console.WriteLine($"JwtService - SecretKey: {_secretKey}, Issuer: {_issuer}, Audience: {_audience}");
     }
 
     public string GenerateToken(int userId, string username, string role)
@@ -31,9 +33,13 @@ public class JwtService : IJwtService
 
         var claims = new[]
         {
-            new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
-            new Claim(ClaimTypes.Name, username),
-            new Claim(ClaimTypes.Role, role)
+            new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
+            new Claim(JwtRegisteredClaimNames.Name, username),
+            new Claim(JwtRegisteredClaimNames.Email, $"{username}@ecoforum.com"),
+            new Claim(ClaimTypes.Role, role),
+            new Claim("nameid", userId.ToString()),
+            new Claim("unique_name", username),
+            new Claim("role", role)
         };
 
         var tokenDescriptor = new SecurityTokenDescriptor
@@ -56,6 +62,12 @@ public class JwtService : IJwtService
 
         try
         {
+            Console.WriteLine($"=== JWT Validation ===");
+            Console.WriteLine($"Token: {token.Substring(0, Math.Min(50, token.Length))}...");
+            Console.WriteLine($"SecretKey: {_secretKey}");
+            Console.WriteLine($"Issuer: {_issuer}");
+            Console.WriteLine($"Audience: {_audience}");
+
             var validationParameters = new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
@@ -69,10 +81,14 @@ public class JwtService : IJwtService
             };
 
             var principal = tokenHandler.ValidateToken(token, validationParameters, out SecurityToken validatedToken);
+            Console.WriteLine("JWT validation successful");
+            Console.WriteLine($"Claims: {string.Join(", ", principal.Claims.Select(c => $"{c.Type}={c.Value}"))}");
             return principal;
         }
-        catch
+        catch (Exception ex)
         {
+            Console.WriteLine($"JWT validation failed: {ex.Message}");
+            Console.WriteLine($"Exception type: {ex.GetType().Name}");
             return null;
         }
     }

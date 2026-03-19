@@ -67,25 +67,81 @@ public class AuthController : ControllerBase
     [HttpGet("current-user")]
     public IActionResult GetCurrentUser()
     {
+        Console.WriteLine("=== GetCurrentUser Debug ===");
+        Console.WriteLine($"IsAuthenticated: {User.Identity?.IsAuthenticated}");
+        
+        // Log all claims
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            Console.WriteLine("All claims:");
+            foreach (var claim in User.Claims)
+            {
+                Console.WriteLine($"  {claim.Type}: {claim.Value}");
+            }
+        }
+        
         if (User.Identity?.IsAuthenticated != true)
         {
+            Console.WriteLine("User is not authenticated");
             return Ok(new { 
                 role = UserRole.Guest,
                 userId = (int?)null
             });
         }
 
-        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        var roleClaim = User.FindFirst(ClaimTypes.Role)?.Value;
+        // Try multiple claim types for userId
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value 
+                          ?? User.FindFirst("nameid")?.Value
+                          ?? User.FindFirst("sub")?.Value;
+                          
+        // Try multiple claim types for role
+        var roleClaim = User.FindFirst(ClaimTypes.Role)?.Value 
+                       ?? User.FindFirst("role")?.Value;
 
-        if (int.TryParse(userIdClaim, out var userId) && Enum.TryParse<UserRole>(roleClaim, out var role))
+        Console.WriteLine($"UserId claim: {userIdClaim}");
+        Console.WriteLine($"Role claim: {roleClaim}");
+
+        // Parse role - handle array format
+        string? roleValue = null;
+        if (!string.IsNullOrEmpty(roleClaim))
         {
+            // Check if role is in array format: ["Admin","Admin"]
+            if (roleClaim.StartsWith("[") && roleClaim.EndsWith("]"))
+            {
+                roleClaim = roleClaim.Trim('[', ']');
+                var roles = roleClaim.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                if (roles.Length > 0)
+                {
+                    roleValue = roles[0].Trim('"');
+                }
+            }
+            else
+            {
+                roleValue = roleClaim;
+            }
+        }
+
+        Console.WriteLine($"Parsed role: {roleValue}");
+
+        if (int.TryParse(userIdClaim, out var userId) && 
+            !string.IsNullOrEmpty(roleValue) && 
+            Enum.TryParse<UserRole>(roleValue, out var role))
+        {
+            Console.WriteLine($"Successfully parsed - userId: {userId}, role: {role}");
             return Ok(new { 
                 role = role,
                 userId = userId
             });
         }
 
+        Console.WriteLine($"Failed to parse - userId: {userIdClaim}, role: {roleValue}");
+        Console.WriteLine($"UserId parse result: {int.TryParse(userIdClaim, out _)}");
+        Console.WriteLine($"RoleValue is null: {string.IsNullOrEmpty(roleValue)}");
+        if (!string.IsNullOrEmpty(roleValue))
+        {
+            Console.WriteLine($"Role enum parse result: {Enum.TryParse<UserRole>(roleValue, out _)}");
+        }
+        
         return Ok(new { 
             role = UserRole.Guest,
             userId = (int?)null

@@ -12,9 +12,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-var secretKey = jwtSettings["SecretKey"] ?? "YourSecretKeyHere12345678901234567890";
-var issuer = jwtSettings["Issuer"] ?? "EcoForumAPI";
-var audience = jwtSettings["Audience"] ?? "EcoForumAPI";
+var secretKey = "YourSecretKeyHere12345678901234567890"; // Явно вказуємо ключ
+var issuer = "EcoForumAPI";
+var audience = "EcoForumAPI";
+
+Console.WriteLine($"JWT Configuration - SecretKey: {secretKey}, Issuer: {issuer}, Audience: {audience}");
 
 builder.Services.AddAuthentication(options =>
 {
@@ -25,13 +27,53 @@ builder.Services.AddAuthentication(options =>
 {
     options.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = true,
-        ValidateAudience = true,
-        ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
+        ValidateIssuer = true,
         ValidIssuer = issuer,
+        ValidateAudience = true,
         ValidAudience = audience,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.Zero
+    };
+    
+    // Add logging for JWT events
+    options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var authHeader = context.Request.Headers.Authorization.FirstOrDefault();
+            Console.WriteLine($"JWT Message Received: {context.Request.Path}");
+            Console.WriteLine($"Authorization Header: {authHeader}");
+            
+            if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer "))
+            {
+                Console.WriteLine("No Bearer token found");
+                return Task.CompletedTask;
+            }
+            
+            var token = authHeader.Substring("Bearer ".Length).Trim();
+            Console.WriteLine($"Token extracted: {token.Substring(0, Math.Min(50, token.Length))}...");
+            return Task.CompletedTask;
+        },
+        OnTokenValidated = context =>
+        {
+            Console.WriteLine("JWT Token Validated Successfully");
+            var claims = context.Principal?.Claims.Select(c => $"{c.Type}={c.Value}");
+            Console.WriteLine($"Claims: {string.Join(", ", claims ?? Array.Empty<string>())}");
+            return Task.CompletedTask;
+        },
+        OnAuthenticationFailed = context =>
+        {
+            Console.WriteLine($"JWT Authentication Failed: {context.Exception.Message}");
+            Console.WriteLine($"Exception Type: {context.Exception.GetType().Name}");
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            Console.WriteLine("JWT Challenge triggered");
+            return Task.CompletedTask;
+        }
     };
 });
 

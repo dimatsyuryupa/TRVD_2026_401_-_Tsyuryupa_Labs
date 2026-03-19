@@ -114,4 +114,5 @@ C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\refint\EcoForumAPI.dll
 C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\EcoForumAPI.pdb
 C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\EcoForumAPI.genruntimeconfig.cache
 C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\ref\EcoForumAPI.dll
+C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\EcoForumAPI.sourcelink.json
 C:\Users\Діма\EcoForumAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
