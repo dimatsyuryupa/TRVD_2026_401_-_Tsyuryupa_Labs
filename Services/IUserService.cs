@@ -9,5 +9,6 @@ public interface IUserService
     Task<UserDto?> GetUser(int id);
     Task<User?> GetUserEntity(int id);
     Task<UserDto> CreateUser(CreateUserDto dto);
+    Task<UserDto> CreateUser(UserDto user, string password);
     Task<bool> DeleteUser(int id);
 }

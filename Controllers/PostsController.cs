@@ -29,7 +29,7 @@ public class PostsController : ControllerBase
     {
         var post = await _service.GetPost(id);
         if (post == null)
-            return NotFound();
+            return NotFound(new { message = "Post not found" });
 
         return Ok(post);
     }
@@ -49,7 +49,7 @@ public class PostsController : ControllerBase
         }
         
         await _service.CreatePost(dto, userId);
-        return StatusCode(201);
+        return StatusCode(201, new { message = "Post created successfully" });
     }
 
     [HttpPut("{id}")]
@@ -69,7 +69,7 @@ public class PostsController : ControllerBase
         try
         {
             var updatedPost = await _service.UpdatePost(id, dto, userId);
-            return Ok(updatedPost);
+            return Ok(new { message = "Post updated successfully", post = updatedPost });
         }
         catch (KeyNotFoundException ex)
         {
@@ -77,7 +77,7 @@ public class PostsController : ControllerBase
         }
         catch (UnauthorizedAccessException ex)
         {
-            return Forbid(ex.Message);
+            return StatusCode(403, new { message = ex.Message });
         }
     }
 
@@ -121,12 +121,12 @@ public class PostsController : ControllerBase
         // Check if user can delete this post
         var post = await _service.GetPost(id);
         if (post == null)
-            return NotFound();
+            return NotFound(new { message = "Post not found" });
         
         try
         {
             await _service.DeletePost(id, userId, isAdmin);
-            return NoContent();
+            return Ok(new { message = "Post deleted successfully" });
         }
         catch (KeyNotFoundException ex)
         {
@@ -134,7 +134,7 @@ public class PostsController : ControllerBase
         }
         catch (UnauthorizedAccessException ex)
         {
-            return Forbid(ex.Message);
+            return StatusCode(403, new { message = ex.Message });
         }
     }
 }

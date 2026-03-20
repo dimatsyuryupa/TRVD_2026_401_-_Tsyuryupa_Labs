@@ -21,6 +21,45 @@ public class AuthController : ControllerBase
         _jwtService = jwtService;
     }
 
+    [HttpPost("register")]
+    public async Task<IActionResult> Register([FromBody] CreateUserDto dto)
+    {
+        try
+        {
+            // Check if username already exists
+            var existingUsers = await _userService.GetUsers();
+            if (existingUsers.Any(u => u.Username.Equals(dto.Username, StringComparison.OrdinalIgnoreCase)))
+            {
+                return BadRequest(new { message = "Username already exists" });
+            }
+
+            // Check if email already exists
+            if (existingUsers.Any(u => u.Email.Equals(dto.Email, StringComparison.OrdinalIgnoreCase)))
+            {
+                return BadRequest(new { message = "Email already exists" });
+            }
+
+            // Create new user with default role "User"
+            var user = new UserDto
+            {
+                Username = dto.Username,
+                Email = dto.Email,
+                Role = "User"
+            };
+
+            var createdUser = await _userService.CreateUser(user, dto.Password);
+            
+            return Ok(new { 
+                message = "Registration successful",
+                user = createdUser
+            });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginDto dto)
     {

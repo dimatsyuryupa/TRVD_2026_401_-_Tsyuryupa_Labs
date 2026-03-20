@@ -63,6 +63,22 @@
   },
   {
     "ContainingType": "EcoForumAPI.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "EcoForumAPI.DTO.CreateUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EcoForumAPI.Controllers.AuthController",
     "Method": "TestEndpoint",
     "RelativePath": "api/auth/test",
     "HttpMethod": "GET",
