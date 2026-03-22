@@ -118,7 +118,7 @@ builder.Services.AddSwaggerGen(c =>
                     Id = "Bearer"
                 }
             },
-            Array.Empty<string>()
+            new[] { "Admin", "User" }
         }
     });
 });
@@ -128,7 +128,7 @@ builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins("http://localhost:5251", "https://localhost:7143")
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5251", "https://localhost:7143")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -188,7 +188,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Закоментовано для розробки
 
 // Authentication & Authorization
 app.UseAuthentication();

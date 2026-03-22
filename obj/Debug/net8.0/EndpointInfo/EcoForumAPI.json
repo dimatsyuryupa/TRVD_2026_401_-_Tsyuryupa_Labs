@@ -680,10 +680,6 @@
             "type": "string",
             "nullable": true
           },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
           "password": {
             "type": "string",
             "nullable": true
@@ -706,15 +702,11 @@
         "additionalProperties": false
       },
       "UpdateCommentDto": {
-        "required": [
-          "content"
-        ],
         "type": "object",
         "properties": {
           "content": {
-            "maxLength": 1000,
-            "minLength": 3,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -751,7 +743,10 @@
   },
   "security": [
     {
-      "Bearer": [ ]
+      "Bearer": [
+        "Admin",
+        "User"
+      ]
     }
   ]
 }

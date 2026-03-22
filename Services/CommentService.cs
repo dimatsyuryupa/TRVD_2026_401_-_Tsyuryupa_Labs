@@ -23,6 +23,7 @@ public class CommentService : ICommentService
             Content = c.Content,
             CreatedAt = c.CreatedAt,
             Author = c.Author?.Username ?? "Unknown",
+            AuthorId = c.UserId,
             PostId = c.PostId
         });
     }
@@ -37,6 +38,7 @@ public class CommentService : ICommentService
             Content = c.Content,
             CreatedAt = c.CreatedAt,
             Author = c.Author?.Username ?? "Unknown",
+            AuthorId = c.UserId,
             PostId = c.PostId
         });
     }

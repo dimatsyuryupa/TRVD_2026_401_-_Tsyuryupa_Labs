@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EcoForumAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4ac8ec09bd65e9c6e26ef4be4c15727ca5cf1d2a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+902c63bc88ac03cfb7522d5455fb1a45bf4510c0")]
 [assembly: System.Reflection.AssemblyProductAttribute("EcoForumAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EcoForumAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

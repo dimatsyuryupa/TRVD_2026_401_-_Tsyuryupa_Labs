@@ -9,3 +9,14 @@ public class CommentDto
     public int AuthorId { get; set; }
     public int PostId { get; set; }
 }
+
+public class CreateCommentDto
+{
+    public string Content { get; set; }
+    public int PostId { get; set; }
+}
+
+public class UpdateCommentDto
+{
+    public string Content { get; set; }
+}
